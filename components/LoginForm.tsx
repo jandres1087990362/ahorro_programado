@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 type Props = {
   emailLogin: string;
   password: string;
@@ -13,15 +15,18 @@ export default function LoginForm({
   setPassword,
   login,
 }: Props) {
+  const [showPassword, setShowPassword] = useState(false);
+
   return (
     <div
       style={{
-        minHeight: "100vh",
+        minHeight: "80vh",
         backgroundColor: "#f4f6f8",
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        padding: 20,
+        padding: "40px 20px",
+        paddingTop: 100,
         fontFamily: "Arial, sans-serif",
       }}
     >
@@ -51,7 +56,7 @@ export default function LoginForm({
           style={{
             marginTop: 0,
             marginBottom: 24,
-            color: "#6b7280",
+            color: "#2e343f",
             fontSize: 14,
           }}
         >
@@ -68,6 +73,7 @@ export default function LoginForm({
         >
           Correo
         </label>
+
         <input
           type="email"
           placeholder="Correo"
@@ -83,6 +89,8 @@ export default function LoginForm({
             outline: "none",
             fontSize: 14,
             boxSizing: "border-box",
+            backgroundColor: "#ffffff",
+            color: "#111827",
           }}
         />
 
@@ -96,23 +104,55 @@ export default function LoginForm({
         >
           Contraseña
         </label>
-        <input
-          type="password"
-          placeholder="Contraseña"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
+
+        <div
           style={{
-            width: "100%",
-            padding: 12,
-            borderRadius: 10,
-            border: "1px solid #d1d5db",
+            position: "relative",
             marginBottom: 20,
-            outline: "none",
-            fontSize: 14,
-            boxSizing: "border-box",
           }}
-        />
+        >
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Contraseña"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            style={{
+              width: "100%",
+              padding: "12px 52px 12px 12px",
+              borderRadius: 10,
+              border: "1px solid #d1d5db",
+              outline: "none",
+              fontSize: 16,
+              boxSizing: "border-box",
+              backgroundColor: "#ffffff",
+              color: "#111827",
+              WebkitTextFillColor: "#111827",
+            }}
+          />
+
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            style={{
+              position: "absolute",
+              right: 12,
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: 32,
+              height: 32,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              border: "none",
+              background: "transparent",
+              cursor: "pointer",
+              fontSize: 18,
+            }}
+          >
+            {showPassword ? "✖" : "👁️"}
+          </button>
+        </div>
 
         <button
           onClick={login}

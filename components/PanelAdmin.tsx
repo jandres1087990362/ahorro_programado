@@ -158,10 +158,17 @@ export default function PanelAdmin({
                 padding: 12,
                 borderRadius: 10,
                 border: "1px solid #d1d5db",
-                fontSize: 14,
+                fontSize: 16,
+                backgroundColor: "#ffffff",
+                color: "#374151",
+                WebkitTextFillColor: "#374151",
+                appearance: "none",
+                WebkitAppearance: "none",
               }}
             >
-              <option value="">Seleccionar usuario</option>
+              <option value="" style={{ color: "#374151" }}>
+               Seleccionar usuario
+               </option>
               {usuarios.map((u) => (
                 <option key={u.id} value={u.id}>
                   {u.nombre}
@@ -178,7 +185,12 @@ export default function PanelAdmin({
                 padding: 12,
                 borderRadius: 10,
                 border: "1px solid #d1d5db",
-                fontSize: 14,
+                fontSize: 16,
+                backgroundColor: "#ffffff",
+                color: "#374151",
+                WebkitTextFillColor: "#374151",
+                appearance: "none",
+                WebkitAppearance: "none",
               }}
             />
           </div>

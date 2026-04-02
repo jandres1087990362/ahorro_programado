@@ -187,6 +187,7 @@ export default function UsuarioCard({
                 borderRadius: 12,
                 padding: 14,
                 marginBottom: 16,
+                color: "#111827",
               }}
             >
               <p style={{ margin: "6px 0", lineHeight: 1.5 }}>
