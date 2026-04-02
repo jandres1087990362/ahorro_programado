@@ -150,7 +150,7 @@ export default function LoginForm({
               fontSize: 18,
             }}
           >
-            {showPassword ? "✖" : "👁️"}
+            {showPassword ? "" : ""}
           </button>
         </div>
 
